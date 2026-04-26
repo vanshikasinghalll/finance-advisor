@@ -1,15 +1,15 @@
 # Personal AI Finance Advisor
 
-An end-to-end Python project that analyzes expenses, recommends budgets, scores financial health, predicts next month spending, and presents results in an interactive Streamlit dashboard.
+An end-to-end AI-powered Python project that analyzes expenses, detects anomalies, clusters user behavior, forecasts next month spending, and presents insights in an interactive Streamlit dashboard.
 
 ## Features
 
 - Expense data ingestion from CSV or manual entry
 - Data cleaning and category-wise analysis
-- 50/30/20 budget recommendation engine
-- Financial health score (0-100) based on savings and spending behavior
-- Monthly expense forecasting using linear regression
-- Actionable recommendation generator
+- AI ensemble forecasting (Linear Regression + Random Forest)
+- AI anomaly detection for unusual transactions (Isolation Forest)
+- AI behavioral segmentation and financial score (KMeans clustering)
+- AI-generated recommendations based on model outputs
 - Interactive dashboard with Plotly charts
 
 ## Tech Stack
@@ -66,4 +66,4 @@ An end-to-end Python project that analyzes expenses, recommends budgets, scores 
 
 ## Resume-Friendly Description
 
-Built a Personal AI Finance Advisor that processes user expense data, performs category-level financial analysis, generates budget recommendations using rule-based logic, forecasts monthly spending using machine learning, and visualizes insights in an interactive Streamlit dashboard.
+Built a Personal AI Finance Advisor that processes user expense data, performs model-driven analysis, detects anomalies with Isolation Forest, predicts monthly spending using an ensemble ML model, and generates AI recommendations through behavior clustering in an interactive Streamlit dashboard.

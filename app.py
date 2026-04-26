@@ -7,17 +7,14 @@ import plotly.express as px
 import streamlit as st
 
 from src.analysis import category_percentages, compute_summary, monthly_category_breakdown
-from src.budgeting import recommend_budget_50_30_20
+from src.ai_models import ai_financial_score, ai_forecast, ai_recommendations, detect_spending_anomalies
 from src.data_processing import preprocess_expenses
-from src.prediction import train_and_predict_next_month
-from src.recommendations import build_recommendations
-from src.scoring import financial_health_score
 
 
 st.set_page_config(page_title="Personal AI Finance Advisor", page_icon="💰", layout="wide")
 
 st.title("💰 Personal AI Finance Advisor")
-st.write("Track expenses, get budget guidance, score your financial health, and forecast next month spending.")
+st.write("AI-first personal finance advisor with forecasting, anomaly detection, behavior clustering, and smart recommendations.")
 
 
 def manual_input_form() -> pd.DataFrame:
@@ -67,16 +64,16 @@ if df.empty:
 summary = compute_summary(df)
 category_df = category_percentages(summary["category_spending"])
 monthly_breakdown = monthly_category_breakdown(df)
-budget_data = recommend_budget_50_30_20(df, income)
-score_data = financial_health_score(df, income)
-forecast = train_and_predict_next_month(df)
-recs = build_recommendations(df, income, score_data["score"], forecast["prediction"])
+forecast = ai_forecast(df)
+anomaly_df = detect_spending_anomalies(df)
+score_data = ai_financial_score(df, income)
+recs = ai_recommendations(df, income, score_data["score"], forecast["prediction"], anomaly_df)
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Total Spending", f"₹{summary['total_spending']:.2f}")
 c2.metric("Average Transaction", f"₹{summary['avg_transaction']:.2f}")
 c3.metric("Top Category", summary["top_category"])
-c4.metric("Financial Health Score", f"{score_data['score']}/100")
+c4.metric("AI Financial Score", f"{score_data['score']}/100 ({score_data['label']})")
 
 st.subheader("Expense Overview")
 col_left, col_right = st.columns(2)
@@ -100,10 +97,7 @@ trend = px.bar(
 )
 st.plotly_chart(trend, use_container_width=True)
 
-st.subheader("Budget Recommendation (50/30/20 Rule)")
-st.dataframe(budget_data["comparison_df"], use_container_width=True)
-
-st.subheader("Expense Forecast")
+st.subheader("AI Expense Forecast")
 if forecast["prediction"] is None:
     st.info(forecast["message"])
 else:
@@ -115,7 +109,17 @@ else:
     line = px.line(forecast_df, x="Month", y="MonthlyTotal", markers=True, title="Monthly Total Spending")
     st.plotly_chart(line, use_container_width=True)
 
-st.subheader("Recommendations")
+st.subheader("AI Anomaly Detection")
+if anomaly_df["IsAnomaly"].any():
+    anomalies = anomaly_df[anomaly_df["IsAnomaly"]][["Date", "Category", "Amount", "AnomalyScore"]].sort_values(
+        "AnomalyScore"
+    )
+    st.warning(f"Detected {len(anomalies)} unusual transactions.")
+    st.dataframe(anomalies, use_container_width=True)
+else:
+    st.success("No unusual transactions detected by the anomaly model.")
+
+st.subheader("AI Recommendations")
 for item in recs:
     st.write(f"- {item}")
 
