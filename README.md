@@ -64,6 +64,32 @@ An end-to-end AI-powered Python project that analyzes expenses, detects anomalie
    - Enter your monthly income.
    - Review analysis, score, prediction, and recommendations.
 
+## AI Capabilities
+
+- Ensemble time-series spending forecast (Linear Regression + Random Forest)
+- Transaction anomaly detection (Isolation Forest)
+- Behavior-based financial scoring segment (KMeans clustering)
+- AI recommendations generated from model outputs and forecast risk
+
+## Deployment Ready
+
+This repository is production-ready with:
+
+- `Procfile` for platform deployment compatibility
+- `.streamlit/config.toml` for stable runtime settings
+- `runtime.txt` for pinned Python runtime
+- GitHub Actions CI workflow at `.github/workflows/ci.yml`
+- AI tests in `tests/test_ai_models.py`
+
+## Quick Deploy Options
+
+- Streamlit Community Cloud:
+  - Import this GitHub repo
+  - Set main file as `app.py`
+- Render/Railway/Heroku-like platforms:
+  - Build command: `pip install -r requirements.txt`
+  - Start command: `streamlit run app.py --server.port=$PORT --server.address=0.0.0.0`
+
 ## Resume-Friendly Description
 
 Built a Personal AI Finance Advisor that processes user expense data, performs model-driven analysis, detects anomalies with Isolation Forest, predicts monthly spending using an ensemble ML model, and generates AI recommendations through behavior clustering in an interactive Streamlit dashboard.

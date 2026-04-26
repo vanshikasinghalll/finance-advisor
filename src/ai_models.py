@@ -61,9 +61,9 @@ def ai_forecast(df: pd.DataFrame) -> dict:
     rf_model = RandomForestRegressor(n_estimators=300, random_state=42)
     rf_model.fit(X, y)
 
-    next_idx = np.array([[len(monthly)]])
-    pred_lr = float(lin_model.predict(next_idx)[0])
-    pred_rf = float(rf_model.predict(next_idx)[0])
+    next_features = pd.DataFrame({"MonthIndex": [len(monthly)]})
+    pred_lr = float(lin_model.predict(next_features)[0])
+    pred_rf = float(rf_model.predict(next_features)[0])
     prediction = max(0.0, (pred_lr + pred_rf) / 2.0)
     next_month = (monthly["Month"].max() + pd.offsets.MonthBegin(1)).to_pydatetime()
 
