@@ -2,6 +2,10 @@
 
 An end-to-end AI-powered Python project that analyzes expenses, detects anomalies, clusters user behavior, forecasts next month spending, and presents insights in an interactive Streamlit dashboard.
 
+## Live Demo
+
+- Deployed App: https://displaying-demanding-content-exam.trycloudflare.com
+
 ## Features
 
 - Expense data ingestion from CSV or manual entry
